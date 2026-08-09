@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #f7a8c4;
+  --dark-pink: #d96b98;
+  --cream: #fff8f3;
+  --text: #5b4650;
+  --soft: #ffe4ee;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 15% 15%, #ffffffaa 0 3px, transparent 4px),
+    radial-gradient(circle at 80% 25%, #ffffff99 0 4px, transparent 5px),
+    linear-gradient(135deg, #ffdce9, #fff3e8 52%, #f8dff0);
+
+  overflow: hidden;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+}
+
+/* DECORACIONES */
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  opacity: .65;
+  animation: float 5s ease-in-out infinite;
+  font-size: clamp(18px, 4vw, 30px);
+}
+
+.f1 {
+  left: 8%;
+  top: 12%;
+  animation-delay: .3s;
+}
+
+.f2 {
+  right: 10%;
+  top: 18%;
+  animation-delay: 1.2s;
+}
+
+.f3 {
+  left: 15%;
+  bottom: 15%;
+  animation-delay: 2s;
+}
+
+.f4 {
+  right: 14%;
+  bottom: 11%;
+  animation-delay: 2.7s;
+}
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+/* TARJETA */
+
+.card {
+  width: min(430px, 94vw);
+  min-height: 610px;
+
+  padding: 34px 26px;
+
+  border-radius: 34px;
+
+  background: rgba(255,255,255,.72);
+
+  border: 2px solid rgba(255,255,255,.9);
+
+  box-shadow:
+    0 22px 60px rgba(133, 73, 101, .16);
+
+  backdrop-filter: blur(12px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* CINTA */
+
+.ribbon {
+  position: absolute;
+
+  top: 18px;
+  left: -42px;
+
+  transform: rotate(-14deg);
+
+  background: var(--pink);
+
+  color: white;
+
+  padding: 8px 48px;
+
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+/* OSITO */
+
+.bear {
+  width: 145px;
+  height: 125px;
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.ear {
+  width: 45px;
+  height: 45px;
+
+  background: #d9a27f;
+
+  border-radius: 50%;
+
+  position: absolute;
+  top: 3px;
+}
+
+.ear:after {
+  content: "";
+
+  position: absolute;
+
+  inset: 9px;
+
+  background: #efc1a4;
+
+  border-radius: 50%;
+}
+
+.ear.left {
+  left: 12px;
+}
+
+.ear.right {
+  right: 12px;
+}
+
+.head {
+  position: absolute;
+
+  left: 22px;
+  top: 18px;
+
+  width: 101px;
+  height: 96px;
+
+  background: #d9a27f;
+
+  border-radius: 46% 46% 42% 42%;
+
+  box-shadow:
+    inset 0 -5px rgba(130,78,54,.08);
+}
+
+.eye {
+  position: absolute;
+
+  width: 8px;
+  height: 11px;
+
+  background: #503b35;
+
+  border-radius: 50%;
+
+  top: 39px;
+}
+
+.eye.l {
+  left: 30px;
+}
+
+.eye.r {
+  right: 30px;
+}
+
+.muzzle {
+  position: absolute;
+
+  left: 34px;
+  top: 54px;
+
+  width: 33px;
+  height: 23px;
+
+  background: #f2c8a9;
+
+  border-radius: 50%;
+}
+
+.nose {
+  position: absolute;
+
+  left: 47px;
+  top: 57px;
+
+  width: 9px;
+  height: 7px;
+
+  background: #503b35;
+
+  border-radius: 50%;
+}
+
+.mouth {
+  position: absolute;
+
+  left: 49px;
+  top: 65px;
+
+  width: 7px;
+  height: 8px;
+
+  border-bottom: 2px solid #503b35;
+
+  border-radius: 50%;
+}
+
+/* TEXTOS */
+
+.eyebrow {
+  font-size: 13px;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  color: var(--dark-pink);
+
+  font-weight: 700;
+
+  margin-bottom: 9px;
+}
+
+h1 {
+  margin: 0 0 12px;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(32px, 8vw, 48px);
+
+  color: #7b5364;
+
+  line-height: 1.05;
+}
+
+p {
+  margin: 0 0 24px;
+
+  line-height: 1.55;
+
+  max-width: 330px;
+
+  font-size: 15px;
+}
+
+/* BOTONES */
+
+.buttons {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 14px;
+
+  min-height: 54px;
+
+  position: relative;
+}
+
+button {
+  border: 0;
+
+  border-radius: 999px;
+
+  padding: 14px 25px;
+
+  font: inherit;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+#yes {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ed8fb4,
+      #d96b98
+    );
+
+  box-shadow:
+    0 9px 20px rgba(217,107,152,.25);
+}
+
+#yes:hover {
+  transform:
+    translateY(-3px)
+    scale(1.03);
+}
+
+#no {
+  color: #a65e7d;
+
+  background: #fff;
+
+  border:
+    1px solid #f2c4d6;
+
+  position: relative;
+}
+
+.tiny {
+  margin-top: 18px;
+
+  font-size: 12px;
+
+  color: #a07c89;
+}
+
+/* OCULTAR */
+
+.hidden {
+  display: none !important;
+}
+
+/* REGALO */
+
+.gift {
+  font-size: 70px;
+
+  margin-bottom: 8px;
+
+  animation:
+    bob 2.2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform:
+      translateY(-7px)
+      rotate(3deg);
+  }
+}
+
+/* BOTÓN SIGUIENTE */
+
+.next {
+  margin-top: 12px;
+
+  background: #7b5364;
+
+  color: white;
+
+  box-shadow:
+    0 9px 20px rgba(123,83,100,.2);
+}
+
+/* CORAZONES */
+
+.hearts {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+
+  font-size: 18px;
+
+  animation:
+    rise 4s linear infinite;
+
+  opacity: 0;
+}
+
+@keyframes rise {
+
+  0% {
+    transform:
+      translateY(30px)
+      scale(.7);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: .7;
+  }
+
+  100% {
+    transform:
+      translateY(-650px)
+      scale(1.2);
+
+    opacity: 0;
+  }
+}
+
+/* CARTA */
+
+.note {
+  background:
+    rgba(255,248,243,.9);
+
+  border:
+    1px dashed #e5a7be;
+
+  border-radius: 22px;
+
+  padding: 18px;
+
+  margin-top: 10px;
+
+  font-family: Georgia, serif;
+
+  font-size: 17px;
+
+  line-height: 1.6;
+}
+
+/* CONTADOR */
+
+.page-count {
+  position: absolute;
+
+  bottom: 16px;
+
+  font-size: 11px;
+
+  color: #b28b99;
+
+  letter-spacing: 1px;
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- DECORACIONES -->
+
+<div class="floating f1">♡</div>
+<div class="floating f2">✦</div>
+<div class="floating f3">♡</div>
+<div class="floating f4">✧</div>
+
+
+<div class="page">
+
+  <div class="card">
+
+    <div class="ribbon">
+      A LITTLE SURPRISE ♡
+    </div>
+
+
+    <div class="hearts" id="hearts"></div>
+
+
+    <!-- ========================= -->
+    <!-- PANTALLA 1 -->
+    <!-- ========================= -->
+
+    <section id="screen1">
+
+      <div class="bear">
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="head">
+
+          <div class="eye l"></div>
+          <div class="eye r"></div>
+
+          <div class="muzzle"></div>
+
+          <div class="nose"></div>
+
+          <div class="mouth"></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="eyebrow">
+        birthday edition 🎂
+      </div>
+
+
+      <h1>
+        Do you want<br>
+        your surprise?
+      </h1>
+
+
+      <p>
+        I made a tiny little corner
+        of the internet just for you. ♡
+      </p>
+
+
+      <div class="buttons" id="buttons">
+
+        <button id="yes">
+          YES 💗
+        </button>
+
+        <button id="no">
+          NO 😈
+        </button>
+
+      </div>
+
+
+      <div class="tiny">
+        Psst... choose wisely 👀
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- PANTALLA 2 -->
+    <!-- ========================= -->
+
+    <section id="screen2" class="hidden">
+
+      <div class="gift">
+        🎁
+      </div>
+
+
+      <div class="eyebrow">
+        you said yes ♡
+      </div>
+
+
+      <h1>
+        Yayyy!
+      </h1>
+
+
+      <p>
+
+        Entonces prepárate...
+        porque esto apenas comienza.
+
+        <br><br>
+
+        <strong>
+          Someone has a birthday to celebrate. 🎂
+        </strong>
+
+      </p>
+
+
+      <button
+        class="next"
+        onclick="showScreen(3)"
+      >
+        OPEN MY SURPRISE ✨
+      </button>
+
+
+      <div class="page-count">
+        01 / 04
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- PANTALLA 3 -->
+    <!-- ========================= -->
+
+    <section id="screen3" class="hidden">
+
+      <div class="gift">
+        🎂
+      </div>
+
+
+      <div class="eyebrow">
+        today is your day
+      </div>
+
+
+      <h1>
+        Happy Birthday! ♡
+      </h1>
+
+
+      <p>
+
+        Esta parte después la vamos
+        a llenar con tus fotos,
+        recuerdos, una canción
+        y todos los detalles
+        que quieras.
+
+      </p>
+
+
+      <button
+        class="next"
+        onclick="showScreen(4)"
+      >
+        THERE'S MORE 💌
+      </button>
+
+
+      <div class="page-count">
+        02 / 04
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- PANTALLA 4 -->
+    <!-- ========================= -->
+
+    <section id="screen4" class="hidden">
+
+      <div class="gift">
+        💌
+      </div>
+
+
+      <div class="eyebrow">
+        a message for you
+      </div>
+
+
+      <h1>
+        For you ♡
+      </h1>
+
+
+      <div class="note">
+
+        “Aquí irá tu mensaje
+        de cumpleaños.
+
+        Algo que sea completamente
+        tuyo, con tus palabras
+        y tus recuerdos con él.” 🥹
+
+      </div>
+
+
+      <button
+        class="next"
+        onclick="showScreen(5)"
+      >
+        ONE LAST THING 🎁
+      </button>
+
+
+      <div class="page-count">
+        03 / 04
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================= -->
+    <!-- PANTALLA 5 -->
+    <!-- ========================= -->
+
+    <section id="screen5" class="hidden">
+
+      <div class="gift">
+        💗
+      </div>
+
+
+      <div class="eyebrow">
+        the final surprise
+      </div>
+
+
+      <h1>
+        Made with love ♡
+      </h1>
+
+
+      <p>
+
+        Y aquí podemos poner
+        la parte final:
+
+        una foto especial,
+        una frase,
+        una canción,
+
+        o incluso un último
+        regalito interactivo.
+
+      </p>
+
+
+      <div class="page-count">
+        04 / 04
+      </div>
+
+    </section>
+
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+/* =========================
+   CAMBIAR DE PANTALLA
+========================= */
+
+const screens = [1, 2, 3, 4, 5];
+
+
+function showScreen(n) {
+
+  screens.forEach(i => {
+
+    document
+      .getElementById("screen" + i)
+      .classList
+      .toggle(
+        "hidden",
+        i !== n
+      );
+
+  });
+
+}
+
+
+
+/* =========================
+   BOTÓN NO FUGITIVO
+========================= */
+
+const no =
+  document.getElementById("no");
+
+const buttons =
+  document.getElementById("buttons");
+
+
+function escapeButton() {
+
+  const maxX =
+    Math.max(
+      0,
+      buttons.clientWidth -
+      no.offsetWidth
+    );
+
+  const maxY = 55;
+
+
+  const x =
+    Math.random() *
+    maxX -
+    maxX / 2;
+
+
+  const y =
+    Math.random() *
+    maxY -
+    12;
+
+
+  const rotation =
+    Math.random() * 14 - 7;
+
+
+  no.style.transform =
+    `translate(${x}px, ${y}px)
+     rotate(${rotation}deg)`;
+
+}
+
+
+
+/* PC */
+
+no.addEventListener(
+  "mouseenter",
+  escapeButton
+);
+
+
+/* CELULAR */
+
+no.addEventListener(
+  "touchstart",
+  function(e) {
+
+    e.preventDefault();
+
+    escapeButton();
+
+  }
+);
+
+
+/* CLICK */
+
+no.addEventListener(
+  "click",
+  function(e) {
+
+    e.preventDefault();
+
+    escapeButton();
+
+  }
+);
+
+
+
+/* =========================
+   BOTÓN YES
+========================= */
+
+document
+  .getElementById("yes")
+  .addEventListener(
+    "click",
+    function() {
+
+      showScreen(2);
+
+      createHearts();
+
+    }
+  );
+
+
+
+/* =========================
+   CORAZONES
+========================= */
+
+function createHearts() {
+
+  const box =
+    document.getElementById("hearts");
+
+
+  for (
+    let i = 0;
+    i < 16;
+    i++
+  ) {
+
+    const h =
+      document.createElement("span");
+
+
+    h.className =
+      "heart";
+
+
+    h.textContent =
+      Math.random() > .25
+      ? "♡"
+      : "✦";
+
+
+    h.style.left =
+      Math.random() * 100 + "%";
+
+
+    h.style.bottom =
+      (-10 -
+      Math.random() * 20)
+      + "px";
+
+
+    h.style.animationDelay =
+      Math.random() * 2.8
+      + "s";
+
+
+    h.style.animationDuration =
+      (3.5 +
+      Math.random() * 2)
+      + "s";
+
+
+    box.appendChild(h);
+
+  }
+
+}
+
+</script>
+
+</body>
+  </html>
